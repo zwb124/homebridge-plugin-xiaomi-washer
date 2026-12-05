@@ -6,7 +6,7 @@ Repository: https://github.com/zwb124/homebridge-plugin-xiaomi-washer
 
 ## Development status
 
-<badge>暂停开发 · 后续是否继续待定</badge>
+**项目状态：暂停开发 · 后续是否继续待定**
 
 本项目目前暂停开发，后续是否继续维护或开发新功能尚未确定。
 
