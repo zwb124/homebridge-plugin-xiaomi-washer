@@ -30,7 +30,7 @@ async function main() {
   console.log('\n正在创建小米账号二维码登录...');
   const qr = await cloud.createQrLogin('zh_CN');
   console.log('\n请使用米家 App 扫描下面的二维码，并在手机上确认登录：\n');
-  qrcode.generate(qr.qr, { small: true });
+  qrcode.generate(qr.loginUrl || qr.qr, { small: true });
   console.log('\n二维码登录等待中，请勿关闭此窗口。');
 
   const timeoutAt = Date.now() + (Number(qr.timeout || 300) * 1000);
