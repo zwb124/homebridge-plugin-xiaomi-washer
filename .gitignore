@@ -4,3 +4,5 @@ coverage/
 .DS_Store
 *.log
 .env
+.xiaomi-washer/
+.miot_micloud/
