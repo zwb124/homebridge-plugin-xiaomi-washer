@@ -9,17 +9,17 @@ Repository: https://github.com/zwb124/homebridge-plugin-xiaomi-washer
 - [x] Identify upper and lower drum MIoT services
 - [x] Add MIoT service/property/action definitions
 - [x] Add local MIoT connection and property-read layer
-- [x] Add initial read-only HomeKit status sensors
+- [x] Add read-only HomeKit running and door sensors for both drums
+- [x] Add separate HomeKit wash-completed sensors for both drums
+- [x] Confirm completion from two consecutive `runStatus=15` readings
 - [x] Add Xiaomi MiCloud QR login and device discovery command
 - [x] Load discovered IP/token from the Homebridge-local credential cache
-- [ ] Verify local connection against the real washer
-- [ ] Verify upper/lower status, door and remaining-time values
+- [ ] Verify local connection and completion-state values against the real washer
 - [ ] Add cloud property polling fallback
 - [ ] Add safe HomeKit start/pause/stop controls
 - [ ] Add wash-program and drying configuration
-- [ ] Publish stable npm release
 
-The first stage is read-only. No wash or dry action is triggered automatically.
+The current stage is read-only. No wash or dry action is triggered automatically.
 
 ## Requirements
 
@@ -62,7 +62,15 @@ Never publish the token in GitHub issues, screenshots, or chat messages.
 
 ## HomeKit representation
 
-Two separate accessories are exposed: 米家洗衣机（上筒） and 米家洗衣机（下筒）. Each initially exposes read-only running and door sensors. Program, remaining time and detailed status are logged during the first communication-validation stage.
+Two separate accessories are exposed: 米家洗衣机（上筒） and 米家洗衣机（下筒）. Each exposes three read-only sensors:
+
+- **运行状态**: occupancy detected while the drum is running.
+- **洗衣完成**: occupancy detected after `runStatus=15` (洗衣结束) is read twice consecutively. The completion indication remains on through idle/waiting states and clears when a new cycle is scheduled or starts.
+- **舱门**: contact sensor showing whether the drum door is open or closed.
+
+Status is polled every 30 seconds. Program, remaining time and detailed status are also written to the Homebridge log.
+
+Completion mapping is based on the published MIoT specification and still needs confirmation against the real washer.
 
 ## MIoT specification
 
