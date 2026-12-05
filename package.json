@@ -19,7 +19,7 @@
   },
   "scripts": {
     "test": "node --test",
-    "lint": "node --check index.js && node --check lib/miot-client.js && node --check lib/washer-accessory.js && node --check lib/micloud/MiCloud.js && node --check bin/cloud-login.js"
+    "lint": "node --check index.js && node --check lib/miot-client.js && node --check lib/washer-accessory.js && node --check lib/micloud/MiCloud.js && node --check lib/micloud/CustomCryptRC4.js && node --check bin/cloud-login.js"
   },
   "dependencies": {
     "miio": "^0.15.6",
