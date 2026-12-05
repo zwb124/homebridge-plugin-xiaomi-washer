@@ -1,11 +1,15 @@
 'use strict';
 const { WasherAccessory } = require('./lib/washer-accessory');
 
+const PLUGIN_NAME = 'homebridge-plugin-xiaomi-washer';
+const PLATFORM_NAME = 'XiaomiWasher';
+
 class XiaomiWasherPlatform {
   constructor(log, config, api) {
     this.log = log;
     this.config = config || {};
     this.api = api;
+    this.cachedAccessories = new Map();
     this.log.info('Initializing Xiaomi Dual-Zone Washer platform');
 
     if (!this.config.address || !this.config.token) {
@@ -31,8 +35,17 @@ class XiaomiWasherPlatform {
   }
 
   configureAccessory(accessory) {
-    this.log.info('Restoring cached accessory: %s', accessory.displayName);
+    this.cachedAccessories.set(accessory.UUID, accessory);
+    this.log.info('Restored cached accessory: %s', accessory.displayName);
+  }
+
+  getCachedAccessory(uuid) {
+    return this.cachedAccessories.get(uuid);
+  }
+
+  registerAccessory(accessory) {
+    this.api.registerPlatformAccessories(PLUGIN_NAME, PLATFORM_NAME, [accessory]);
   }
 }
 
-module.exports = (api) => api.registerPlatform('XiaomiWasher', XiaomiWasherPlatform);
+module.exports = (api) => api.registerPlatform(PLUGIN_NAME, PLATFORM_NAME, XiaomiWasherPlatform);
