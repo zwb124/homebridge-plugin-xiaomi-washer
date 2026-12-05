@@ -3,14 +3,13 @@
   "pluginType": "platform",
   "singular": true,
   "headerDisplay": "米家洗衣机双区洗双洗烘",
-  "footerDisplay": "第一阶段仅进行 MIoT 本地连接和状态读取验证。",
+  "footerDisplay": "可通过 Homebridge 容器内的 xiaomi-washer-cloud-login 命令扫码登录米家账号，自动发现洗衣机并保存本机凭证；也可手动填写 IP 和 Token。",
   "schema": {
     "type": "object",
     "properties": {
-      "address": { "title": "洗衣机 IP 地址", "type": "string", "placeholder": "192.168.1.100", "required": true },
-      "token": { "title": "MIoT Token（32 位十六进制）", "type": "string", "format": "password", "minLength": 32, "maxLength": 32, "required": true }
-    },
-    "required": ["address", "token"]
+      "address": { "title": "洗衣机 IP 地址（可选）", "type": "string", "placeholder": "192.168.1.100" },
+      "token": { "title": "MIoT Token（可选，32 位十六进制）", "type": "string", "format": "password", "minLength": 32, "maxLength": 32 }
+    }
   },
   "form": null,
   "layout": [{ "key": "address" }, { "key": "token" }]
