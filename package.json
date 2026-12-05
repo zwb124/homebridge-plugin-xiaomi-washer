@@ -1,0 +1,18 @@
+{
+  "name": "homebridge-plugin-xiaomi-washer",
+  "version": "0.1.0",
+  "description": "Homebridge plugin for the Mijia Dual-Zone Washer Dryer",
+  "main": "index.js",
+  "keywords": ["homebridge-plugin", "homebridge", "xiaomi", "mijia", "miot", "washer", "dryer", "homekit"],
+  "engines": { "node": ">=20", "homebridge": "^2.0.0" },
+  "scripts": {
+    "test": "node --test",
+    "lint": "node --check index.js && node --check lib/miot-client.js && node --check lib/washer-accessory.js"
+  },
+  "dependencies": { "miio": "^0.15.6" },
+  "devDependencies": { "homebridge": "^2.0.0" },
+  "repository": { "type": "git", "url": "https://github.com/zwb124/homebridge-plugin-xiaomi-washer.git" },
+  "bugs": { "url": "https://github.com/zwb124/homebridge-plugin-xiaomi-washer/issues" },
+  "homepage": "https://github.com/zwb124/homebridge-plugin-xiaomi-washer#readme",
+  "license": "MIT"
+}
