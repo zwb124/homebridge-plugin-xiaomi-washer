@@ -1,0 +1,17 @@
+{
+  "pluginAlias": "XiaomiWasher",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "米家洗衣机双区洗双洗烘",
+  "footerDisplay": "第一阶段仅进行 MIoT 本地连接和状态读取验证。",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "address": { "title": "洗衣机 IP 地址", "type": "string", "placeholder": "192.168.1.100", "required": true },
+      "token": { "title": "MIoT Token（32 位十六进制）", "type": "string", "format": "password", "minLength": 32, "maxLength": 32, "required": true }
+    },
+    "required": ["address", "token"]
+  },
+  "form": null,
+  "layout": [{ "key": "address" }, { "key": "token" }]
+}
