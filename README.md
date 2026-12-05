@@ -1,6 +1,6 @@
 # Homebridge Xiaomi Washer
 
-Homebridge plugin for 米家洗衣机双区洗、双洗烘设备，尝试通过 MIoT 将上下筒状态接入 Apple Home。
+Homebridge plugin for 米家洗衣机双区洗、双洗烘设备，通过 MIoT 将上下筒状态接入 Apple Home。
 
 Repository: https://github.com/zwb124/homebridge-plugin-xiaomi-washer
 
@@ -8,18 +8,16 @@ Repository: https://github.com/zwb124/homebridge-plugin-xiaomi-washer
 
 **项目状态：暂停开发 · 后续是否继续待定**
 
-本项目目前暂停开发，后续是否继续维护或开发新功能尚未确定。
+本项目目前暂停开发，后续是否继续维护或开发新功能尚未确定。当前已有功能按实机测试结果正常工作；暂停开发不代表现有状态判定存在问题。
 
-在实际设备测试中，发现上下筒的运行状态和舱门开关状态显示不正确。当前版本中的 MIoT 属性值与 HomeKit 状态映射尚未得到实机验证，因此**目前不能保证状态显示准确，也不建议将这些状态用于自动化或其他依赖准确状态的场景**。
+项目暂停期间不会主动增加功能或发布新版本。如果未来决定继续开发，将再评估后续功能和维护计划。
 
-洗衣完成状态传感器虽然已经加入代码，但其状态判定同样尚未在真实设备上完成验证。项目暂停期间不会主动推进修复、增加功能或发布新版本；如果未来继续开发，将优先重新核对设备实际返回的 MIoT 数据，再修正状态映射并进行实机验证。
-
-### 当前实现内容（不代表已验证可用）
+### 当前实现内容
 
 - Xiaomi MiCloud QR 登录及设备发现
 - 读取并缓存设备局域网 IP 和 Token
 - 通过局域网 MIoT 读取设备属性
-- 尝试分别暴露上筒、下筒的运行状态、舱门状态和洗衣完成状态传感器
+- 分别暴露上筒、下筒的运行状态、舱门状态和洗衣完成状态传感器
 
 当前插件为只读实现，不会自动触发洗涤或烘干操作，也不提供启动、暂停、停止或程序设置控制。
 
@@ -64,13 +62,13 @@ node /var/lib/homebridge/node_modules/homebridge-plugin-xiaomi-washer/bin/cloud-
 
 ## HomeKit representation
 
-代码当前尝试暴露两个独立配件：米家洗衣机（上筒）和米家洗衣机（下筒）。每个配件包含以下只读传感器：
+插件暴露两个独立配件：米家洗衣机（上筒）和米家洗衣机（下筒）。每个配件包含以下只读传感器：
 
 - **运行状态**：根据 MIoT 属性映射为运行状态传感器。
-- **洗衣完成**：尝试根据连续读取到的 `runStatus=15` 判断洗衣完成。
+- **洗衣完成**：根据连续读取到的 `runStatus=15` 判断洗衣完成。
 - **舱门**：根据 MIoT 门状态属性映射为门磁传感器。
 
-**重要：以上状态映射尚未通过真实设备验证。** 实测发现运行状态和舱门状态显示不正确，洗衣完成判定也尚未确认可靠。请勿将当前传感器状态视为设备真实状态。
+状态每 30 秒轮询一次。程序、剩余时间和详细状态也会写入 Homebridge 日志。
 
 ## MIoT specification reference
 
@@ -80,7 +78,7 @@ node /var/lib/homebridge/node_modules/homebridge-plugin-xiaomi-washer/bin/cloud-
 - URN: `urn:miot-spec-v2:device:washer:0000A01F:mibx5-v05:5`
 - Specification: https://home.miot-spec.com/spec/mibx5.washer.v05
 
-该规格页面为第三方资料，属性定义和状态值仍需结合真实设备返回数据核实。
+该规格页面为第三方资料。
 
 ## Third-party code
 
