@@ -54,8 +54,8 @@ class XiaomiWasherPlatform {
     if (!(await this.loadCloudDiscoveredCredentials())) return;
 
     for (const definition of [
-      { key: 'upper', name: '米家洗衣机（上筒）' },
-      { key: 'lower', name: '米家洗衣机（下筒）' },
+      { key: 'upper', name: '上筒洗衣完成可晾衣' },
+      { key: 'lower', name: '下筒洗衣完成可晾衣' },
     ]) {
       const accessory = new WasherAccessory(this, definition);
       await accessory.initialize();
