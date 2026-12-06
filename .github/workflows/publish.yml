@@ -6,10 +6,6 @@ on:
       - main
     paths:
       - "package.json"
-      - "index.js"
-      - "lib/**"
-      - "bin/**"
-      - ".github/workflows/publish.yml"
 
 permissions:
   contents: read
