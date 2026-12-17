@@ -70,7 +70,7 @@ node /var/lib/homebridge/node_modules/homebridge-plugin-xiaomi-washer/bin/cloud-
 
 插件只负责提供传感器状态，不会直接控制晾衣架，也不会向洗衣机发送洗涤或烘干控制命令。
 
-MIoT 属性每 30 秒轮询一次，因此状态变化可能有最多约一个轮询周期的延迟。洗衣完成需要连续两次读取确认。
+MIoT 属性每 5 秒轮询一次，状态变化通常可在数秒内反映到 HomeKit。洗衣完成仍需连续两次读取确认，以降低误判；轮询不会重叠执行。
 
 ## MIoT specification reference
 
